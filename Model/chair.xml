@@ -20,7 +20,7 @@
         <freejoint name="root"/>
             <geom name="seat_shape" type="mesh" mesh="seat_mesh" contype="0" conaffinity="1"/>
             <site name="seat_origin" pos="0 0 0" size="0.005" rgba="1 0 0 1"/>
-            <site name="imu" pos=".00551 0.062 0.11065" size="0.004" rgba="0 1 0 1"/>
+            <site name="imu" pos=".00551 0.062 0.11065" size="0.004" rgba="0 1 0 1" euler="0 0 3.14159265"/>
             <body name="bracket1">
                 <joint name="bracket1_joint" type="hinge" pos="0.13494 0.06759 0.10365" axis="0 1 0" damping="0.01" limited="true" range="-0.872665 0.872665"/>
                 <geom name="bracket1_shape" type="mesh" mesh="bracket1_mesh" rgba="0.2 0.5 1 1" contype="0" conaffinity="1"/>
@@ -61,4 +61,7 @@
         <position name="bracket3_servo" joint="bracket3_joint" kp="1" kv="0.1" forcelimited="true" forcerange="-0.1 0.1"/>
         <position name="leg3_servo" joint="leg3_joint" kp="1" kv="0.1" forcelimited="true" forcerange="-0.1 0.1"/>
     </actuator>
+    <sensor>
+    <gyro name="seat_gyro" site="imu"/>
+    </sensor>
 </mujoco>
