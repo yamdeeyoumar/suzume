@@ -11,6 +11,20 @@ model_path = (
     / "chair.xml"
 )
 
+actuator_names = [
+    "bracket1_servo",
+    "leg1_servo",
+    "bracket2_servo",
+    "leg2_servo",
+    "bracket3_servo",
+    "leg3_servo",
+]
+
+actuator_ids = []
+
+for name in actuator_names:
+    actuator_ids.append(model.actuator(name).id)
+
 def reset_chair():
     mujoco.mj_resetData(model, data)
     mujoco.mj_forward(model, data)
