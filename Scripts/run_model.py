@@ -11,20 +11,6 @@ model_path = (
     / "chair.xml"
 )
 
-actuator_names = [
-    "bracket1_servo",
-    "leg1_servo",
-    "bracket2_servo",
-    "leg2_servo",
-    "bracket3_servo",
-    "leg3_servo",
-]
-
-actuator_ids = []
-
-for name in actuator_names:
-    actuator_ids.append(model.actuator(name).id)
-
 def reset_chair():
     mujoco.mj_resetData(model, data)
     mujoco.mj_forward(model, data)
@@ -43,6 +29,26 @@ def get_observation():
 model = mujoco.MjModel.from_xml_path(str(model_path))
 data = mujoco.MjData(model)
 
+actuator_names = [
+    "bracket1_servo",
+    "leg1_servo",
+    "bracket2_servo",
+    "leg2_servo",
+    "bracket3_servo",
+    "leg3_servo",
+]
+
+actuator_ids = []
+
+for name in actuator_names:
+    actuator_ids.append(model.actuator(name).id)
+
+def apply_action(action):
+    action = np.clip(action, -1, 1)
+    action = 0.1 * action
+    for i, actuator_id in enumerate(actuator_ids):
+        data.ctrl[actuator_id] = action[i]
+
 reset_chair()
 
 with mujoco.viewer.launch_passive(model, data) as viewer:
@@ -56,6 +62,7 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
             print("Gyro", observation[3:])
             reset_chair()
             print("--- New episode ---")
+            print(actuator_ids)
         mujoco.mj_step(model, data)
         viewer.sync()
         time.sleep(model.opt.timestep)
