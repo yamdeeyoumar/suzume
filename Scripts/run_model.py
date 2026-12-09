@@ -49,20 +49,27 @@ def apply_action(action):
     for i, actuator_id in enumerate(actuator_ids):
         data.ctrl[actuator_id] = action[i]
 
+def step_action(action):
+    apply_action(action)
+    for _ in range(20):
+        mujoco.mj_step(model, data)
+    return get_observation()
+
 reset_chair()
+
+action = np.zeros(6)
 
 with mujoco.viewer.launch_passive(model, data) as viewer:
     while viewer.is_running():
+        observation = step_action(action)
         truncated = data.time >= 5.0
         terminated = has_fallen()
         if truncated or terminated:
             print("Terminated:", terminated, "Truncated:", truncated)
-            observation = get_observation()
             print("World Up in IMU frame:", observation[:3])
             print("Gyro", observation[3:])
             reset_chair()
             print("--- New episode ---")
             print(actuator_ids)
-        mujoco.mj_step(model, data)
         viewer.sync()
-        time.sleep(model.opt.timestep)
+        time.sleep(0.02)
