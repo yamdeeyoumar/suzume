@@ -3,6 +3,7 @@ import math
 import time
 import mujoco.viewer
 from pathlib import Path
+import numpy as np
 
 model_path = (
     Path(__file__).resolve().parent.parent
@@ -21,8 +22,9 @@ def has_fallen():
 
 def get_observation():
     mujoco.mj_forward(model, data)
-    obs = data.body("seat").xmat.reshape(3,3)
-    return obs[:,2].copy()
+    rotation = data.site("imu").xmat.reshape(3, 3)
+    gyro = data.sensor("seat_gyro").data.copy()
+    return np.concatenate((rotation[2, :].copy(), gyro))
 
 model = mujoco.MjModel.from_xml_path(str(model_path))
 data = mujoco.MjData(model)
@@ -35,8 +37,9 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
         terminated = has_fallen()
         if truncated or terminated:
             print("Terminated:", terminated, "Truncated:", truncated)
-            get_observation()
-            print("Seat Z-axis:", get_observation())
+            observation = get_observation()
+            print("World Up in IMU frame:", observation[:3])
+            print("Gyro", observation[3:])
             reset_chair()
             print("--- New episode ---")
         mujoco.mj_step(model, data)
