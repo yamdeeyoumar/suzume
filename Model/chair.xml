@@ -16,7 +16,7 @@
 
     <worldbody>
         <geom name="floor" type="plane" size="1 1 0.1" contype="1" conaffinity="0"/>
-        <body name="seat" pos="0 0 0">
+        <body name="seat" pos="0 0 0.1">
         <freejoint name="root"/>
             <geom name="seat_shape" type="mesh" mesh="seat_mesh" contype="0" conaffinity="1"/>
             <site name="seat_origin" pos="0 0 0" size="0.005" rgba="1 0 0 1"/>
