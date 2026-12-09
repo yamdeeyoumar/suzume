@@ -35,10 +35,10 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
         terminated = has_fallen()
         if truncated or terminated:
             print("Terminated:", terminated, "Truncated:", truncated)
+            get_observation()
+            print("Seat Z-axis:", get_observation())
             reset_chair()
             print("--- New episode ---")
-
         mujoco.mj_step(model, data)
-
         viewer.sync()
         time.sleep(model.opt.timestep)
