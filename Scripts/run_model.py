@@ -55,6 +55,9 @@ def step_action(action):
         mujoco.mj_step(model, data)
     return get_observation()
 
+def get_reward(observation):
+    return float(observation[2])
+
 reset_chair()
 
 action = np.zeros(6)
@@ -62,12 +65,14 @@ action = np.zeros(6)
 with mujoco.viewer.launch_passive(model, data) as viewer:
     while viewer.is_running():
         observation = step_action(action)
+        reward = get_reward(observation)
         truncated = data.time >= 5.0
         terminated = has_fallen()
         if truncated or terminated:
             print("Terminated:", terminated, "Truncated:", truncated)
             print("World Up in IMU frame:", observation[:3])
             print("Gyro", observation[3:])
+            print("Reward:", reward)
             reset_chair()
             print("--- New episode ---")
             print(actuator_ids)
