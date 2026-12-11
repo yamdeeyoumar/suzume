@@ -71,6 +71,7 @@ episode_return = 0.0
 with mujoco.viewer.launch_passive(model, data) as viewer:
     while viewer.is_running():
         observation, reward, terminated, truncated, info = step_action(action)
+        episode_return += reward
         if truncated or terminated:
             print("Terminated:", terminated, "Truncated:", truncated)
             print("World Up in IMU frame:", observation[:3])
