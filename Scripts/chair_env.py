@@ -69,14 +69,15 @@ class ChairEnv(gym.Env):
         info = {}
         return observation, reward, terminated, truncated, info
 
-        
-env = ChairEnv()
-observation, info = env.reset(seed=42)
-action = np.zeros(6, dtype=np.float32)
+if __name__ == "__main__":
+    env = ChairEnv()
+    observation, info = env.reset(seed=42)
+    action = np.zeros(6, dtype=np.float32)
+    observation, reward, terminated, truncated, info = env.step(action)
 
-observation, reward, terminated, truncated, info = env.step(action)
+    check_env(env, skip_render_check=True)
 
-print("Time:", env.data.time)
-print("Observation:", observation)
-print("Reward:", reward)
-print("Ended:", terminated, truncated)
+    print("Time:", env.data.time)
+    print("Observation:", observation)
+    print("Reward:", reward)
+    print("Ended:", terminated, truncated)      
